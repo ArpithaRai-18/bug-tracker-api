@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bugs
+      POSTGRES_PASSWORD: bugs
+      POSTGRES_DB: bugs
+    ports: ["5432:5432"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://bugs:bugs@db:5432/bugs
+    ports: ["8000:8000"]
+    depends_on: [db]
